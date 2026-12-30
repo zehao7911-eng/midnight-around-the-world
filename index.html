@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#120f3a" />
+  <title>Midnight Around the World — Ring in 2027 on the Beat</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="Midnight Around the World 3D rhythm game"></canvas>
+
+  <header class="hud">
+    <div class="score-card"><span class="lbl">SCORE</span><span id="score" class="val">0</span></div>
+    <div id="dots" class="dots" aria-label="Cities celebrated"></div>
+    <div class="btns">
+      <button id="btnSound" class="round-btn" type="button" aria-label="Toggle sound">
+        <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+      <button id="btnRestart" class="round-btn" type="button" aria-label="Restart">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="cityChip" class="city-chip"><span class="cdot"></span><span id="cityChipName">AUCKLAND</span><span class="mid">· 00:00</span></div>
+
+  <div id="judgeWrap" class="judge-wrap"><div id="judgeText" class="judge-text">PERFECT</div><div id="comboText" class="combo-text"></div></div>
+  <div id="noteHint" class="note-hint">HOLD</div>
+  <div id="greet" class="greet"></div>
+  <div id="finaleBanner" class="finale-banner">HAPPY NEW YEAR, WORLD!</div>
+
+  <div id="startHint" class="start-hint">
+    <div class="hand">
+      <svg viewBox="0 0 64 64"><circle class="tap-ring" cx="26" cy="14" r="10"/><path d="M22 30V12a4 4 0 0 1 8 0v14l10 2a6 6 0 0 1 5 7l-2 13a8 8 0 0 1-8 7H29a8 8 0 0 1-6-3l-9-11a4 4 0 0 1 6-5l2 2z"/></svg>
+    </div>
+    <div class="hint-title">TAP when the rocket hits the <span class="gstar">★</span></div>
+    <div class="hint-sub">Carry midnight around the world · Tap to start</div>
+  </div>
+
+  <section id="result" class="result" aria-live="assertive">
+    <div class="res-wrap">
+      <svg class="mascot" viewBox="0 0 160 120" aria-hidden="true">
+        <path d="M80 6 L98 44 L62 44 Z" fill="#ff6fae" stroke="#2a1640" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M70 26 L90 26 M66 36 L94 36" stroke="#ffd257" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="80" cy="6" r="7" fill="#ffd257" stroke="#2a1640" stroke-width="3.5"/>
+        <circle cx="80" cy="82" r="40" fill="#3f9ee8" stroke="#2a1640" stroke-width="4.5"/>
+        <path d="M50 70 q10 -14 22 -6 q6 10 -4 16 q-12 4 -18 -10z M88 92 q14 -8 22 2 q-2 14 -16 12 q-8 -4 -6 -14z M92 52 q10 2 12 10 q-8 4 -14 -2z" fill="#6cc56f" stroke="#2a1640" stroke-width="3"/>
+        <path d="M64 80 q4 -6 8 0" fill="none" stroke="#2a1640" stroke-width="4" stroke-linecap="round"/>
+        <path d="M88 80 q4 -6 8 0" fill="none" stroke="#2a1640" stroke-width="4" stroke-linecap="round"/>
+        <path d="M70 92 q10 10 20 0" fill="#2a1640"/>
+        <circle cx="60" cy="90" r="4" fill="#ff8fc8" opacity="0.8"/>
+        <circle cx="100" cy="90" r="4" fill="#ff8fc8" opacity="0.8"/>
+        <path d="M118 74 l26 -10 l-4 12 z" fill="#ffd257" stroke="#2a1640" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M146 60 l6 -4 M148 70 l8 0 M146 80 l6 4" stroke="#ffd257" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="res-card">
+        <div class="rstars"><span class="rstar">★</span><span class="rstar">★</span><span class="rstar">★</span></div>
+        <h2 id="resTitle" class="res-title">HAPPY 2027, WORLD!</h2>
+        <div id="resRank" class="res-rank">MIDNIGHT MAESTRO</div>
+        <div id="resScore" class="res-score">0</div>
+        <div class="res-grid">
+          <div class="cell"><span id="resCities" class="num">0/10</span><span class="lbl">CITIES LIT</span></div>
+          <div class="cell"><span id="resAcc" class="num">0%</span><span class="lbl">ACCURACY</span></div>
+          <div class="cell"><span id="resCombo" class="num">0</span><span class="lbl">MAX COMBO</span></div>
+        </div>
+      </div>
+      <button id="btnReplay" class="replay" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        PLAY AGAIN
+      </button>
+    </div>
+  </section>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
